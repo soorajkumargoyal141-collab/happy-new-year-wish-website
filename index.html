@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Happy New Year — Wish Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#dfe8f7; --bg2:#f4e9d8; --ink:#13244d; --muted:#4a5a7d;
+    --panel:rgba(255,255,255,.72); --panel-border:rgba(19,36,77,.16);
+    --gold:#b8860b; --gold-bright:#d9a441; --btn-ink:#fff8ea;
+    --field:rgba(255,255,255,.9);
+    --shadow:0 18px 44px rgba(19,36,77,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#050b24; --bg2:#101d4d; --ink:#f3ead2; --muted:#b9c2e2;
+      --panel:rgba(13,22,54,.72); --panel-border:rgba(217,164,65,.28);
+      --gold:#e9bc5a; --gold-bright:#f5d078; --btn-ink:#231703;
+      --field:rgba(8,14,38,.85);
+      --shadow:0 18px 44px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Jost",system-ui,sans-serif; font-size:17px; line-height:1.55;
+    background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 130%);
+    min-height:100vh; overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  #sky{position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none}
+  .wrap{position:relative; z-index:1; max-width:1060px; margin:0 auto; padding:0 20px 64px}
+
+  /* ---------- Hero ---------- */
+  .hero{text-align:center; padding:56px 0 8px; cursor:pointer}
+  .moon{
+    width:64px;height:64px;margin:0 auto 18px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#fff6d8,#f0d488 60%,#d9a441);
+    box-shadow:0 0 44px 10px rgba(233,188,90,.45);
+  }
+  .greeting-for{
+    display:none; margin:0 auto 14px; max-width:560px; padding:10px 18px;
+    border:1px solid var(--panel-border); border-radius:999px;
+    background:var(--panel); font-size:1.02rem;
+  }
+  .greeting-for.show{display:block}
+  .greeting-for strong{color:var(--gold)}
+  h1{
+    font-family:"Cinzel",serif; font-weight:900; margin:0;
+    font-size:clamp(2.5rem,8.5vw,5.2rem); line-height:1.08; letter-spacing:.01em;
+  }
+  h1 .year{
+    display:block; font-size:clamp(3.4rem,14vw,8.5rem); line-height:1.18; padding-bottom:.06em;
+    background:linear-gradient(180deg,var(--gold-bright),var(--gold) 70%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 4px 18px rgba(217,164,65,.35));
+  }
+  .hero p.lead{max-width:620px;margin:18px auto 0;font-size:1.13rem;color:var(--muted)}
+  .hero p.lead strong{color:var(--ink)}
+
+  .countdown{
+    display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin:34px auto 6px;
+  }
+  .tile{
+    min-width:82px; padding:14px 10px 10px; border-radius:16px;
+    background:var(--panel); border:1px solid var(--panel-border);
+    box-shadow:var(--shadow); backdrop-filter:blur(6px);
+  }
+  .tile b{font-family:"Cinzel",serif; font-size:2rem; display:block; line-height:1.1; font-variant-numeric:tabular-nums}
+  .tile span{font-size:.82rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+  .count-note{color:var(--muted); margin:8px 0 0; font-size:.98rem}
+  @media (max-width:520px){
+    .countdown{gap:8px; flex-wrap:nowrap}
+    .tile{min-width:0; flex:1 1 0; padding:12px 4px 9px}
+    .tile b{font-size:1.55rem}
+    .tile span{font-size:.68rem; letter-spacing:.08em}
+  }
+
+  .btn{
+    appearance:none; border:0; cursor:pointer; min-height:48px;
+    padding:12px 26px; border-radius:999px; font:inherit; font-weight:600;
+    background:linear-gradient(180deg,var(--gold-bright),var(--gold));
+    color:var(--btn-ink); box-shadow:0 10px 26px rgba(184,134,11,.35);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0)}
+  .btn.ghost{
+    background:transparent; color:var(--ink);
+    border:1.5px solid var(--panel-border); box-shadow:none;
+  }
+  .hero .btn{margin-top:26px}
+  .tap-hint{color:var(--muted); font-size:.9rem; margin-top:10px}
+
+  /* ---------- Sections ---------- */
+  section{margin-top:64px}
+  h2{font-family:"Cinzel",serif; font-weight:800; font-size:clamp(1.6rem,4.5vw,2.3rem); margin:0 0 6px; text-align:center}
+  .sub{text-align:center;color:var(--muted);max-width:600px;margin:0 auto 30px}
+
+  .maker{display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:start}
+  @media (max-width:820px){ .maker{grid-template-columns:1fr} }
+  .panel{
+    background:var(--panel); border:1px solid var(--panel-border);
+    border-radius:22px; padding:26px; box-shadow:var(--shadow); backdrop-filter:blur(6px);
+  }
+  label{display:block; font-weight:600; margin:0 0 6px}
+  .field{margin-bottom:20px}
+  input[type=text],select,textarea{
+    width:100%; min-height:48px; padding:11px 14px; font:inherit; color:var(--ink);
+    background:var(--field); border:1.5px solid var(--panel-border); border-radius:12px;
+  }
+  textarea{min-height:96px; resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold); outline-offset:1px}
+
+  .themes{display:flex; gap:10px; flex-wrap:wrap}
+  .theme-btn{
+    width:52px;height:52px;border-radius:14px;cursor:pointer;border:2px solid transparent;padding:0;
+  }
+  .theme-btn[aria-pressed="true"]{border-color:var(--gold); box-shadow:0 0 0 3px rgba(217,164,65,.35)}
+  .t-gold{background:linear-gradient(150deg,#16296b,#081233)}
+  .t-rose{background:linear-gradient(150deg,#8a2352,#2b0a24)}
+  .t-emerald{background:linear-gradient(150deg,#0b5c46,#03231b)}
+  .t-violet{background:linear-gradient(150deg,#4b2a8f,#170b38)}
+
+  /* Preview card */
+  .card{
+    position:relative; border-radius:22px; overflow:hidden; color:#fdf6e0;
+    padding:38px 30px 34px; text-align:center; min-height:430px;
+    display:flex; flex-direction:column; justify-content:center; gap:14px;
+    box-shadow:var(--shadow); transition:background .3s ease;
+    background:linear-gradient(160deg,#16296b,#081233 75%);
+  }
+  .card::before{
+    content:""; position:absolute; inset:12px; border:1.5px solid rgba(233,188,90,.65);
+    border-radius:16px; pointer-events:none;
+  }
+  .card.rose{background:linear-gradient(160deg,#8a2352,#2b0a24 78%)}
+  .card.emerald{background:linear-gradient(160deg,#0b5c46,#03231b 78%)}
+  .card.violet{background:linear-gradient(160deg,#4b2a8f,#170b38 78%)}
+  .card .stars{position:absolute; inset:0; opacity:.85; pointer-events:none;
+    background-image:
+      radial-gradient(2px 2px at 12% 18%,#fff 50%,transparent 51%),
+      radial-gradient(1.6px 1.6px at 84% 12%,#ffe9a8 50%,transparent 51%),
+      radial-gradient(2px 2px at 68% 30%,#fff 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 26% 72%,#ffe9a8 50%,transparent 51%),
+      radial-gradient(2px 2px at 90% 64%,#fff 50%,transparent 51%),
+      radial-gradient(1.6px 1.6px at 8% 48%,#fff 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 48% 10%,#fff 50%,transparent 51%),
+      radial-gradient(1.8px 1.8px at 56% 86%,#ffe9a8 50%,transparent 51%);
+  }
+  .card .to{font-size:1.05rem; letter-spacing:.06em; color:#f5d078; position:relative}
+  .card .hny{font-family:"Cinzel",serif; font-weight:900; font-size:clamp(1.9rem,6vw,2.7rem); line-height:1.15; position:relative}
+  .card .hny .yr{color:#f5d078}
+  .card .msg{font-size:1.08rem; line-height:1.6; max-width:420px; margin:0 auto; position:relative}
+  .card .from{font-style:italic; color:#f5d078; position:relative}
+  .card .spark{color:#f5d078; letter-spacing:.5em; position:relative}
+
+  .actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:22px}
+  .actions .btn{flex:1 1 160px}
+  .status{min-height:1.5em; margin:14px 2px 0; color:var(--gold); font-weight:600}
+
+  .linkbox{
+    margin-top:22px; padding:18px; border-radius:16px;
+    border:1.5px dashed var(--panel-border); background:var(--field);
+  }
+  .linkbox p{margin:0 0 14px; color:var(--muted); font-size:.98rem}
+  .linkbox input{margin-bottom:12px}
+  .linkbox code{
+    display:block; word-break:break-all; padding:10px 12px; border-radius:10px;
+    background:var(--panel); border:1px solid var(--panel-border);
+    font-size:.95rem; margin-bottom:12px;
+  }
+  .linkbox .btn{width:100%}
+  .link-status{min-height:1.5em; margin:12px 2px 0; color:var(--gold); font-weight:600}
+
+  .wishes{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px}
+  .wish{
+    text-align:left; font:inherit; color:var(--ink); cursor:pointer;
+    background:var(--panel); border:1px solid var(--panel-border); border-radius:18px;
+    padding:20px; box-shadow:var(--shadow); min-height:48px;
+  }
+  .wish b{display:block; font-family:"Cinzel",serif; margin-bottom:6px; color:var(--gold)}
+  .wish span{color:var(--muted); font-size:.99rem}
+  .wish[aria-pressed="true"]{border-color:var(--gold); box-shadow:0 0 0 3px rgba(217,164,65,.3)}
+
+  footer{text-align:center; color:var(--muted); margin-top:72px; font-size:.98rem}
+  footer .line{color:var(--gold); letter-spacing:.5em; display:block; margin-bottom:10px}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap">
+
+  <header class="hero" id="hero">
+    <div class="moon" aria-hidden="true"></div>
+    <p class="greeting-for" id="greetingFor"></p>
+    <h1>Happy New Year <span class="year" id="heroYear">2027</span></h1>
+    <p class="lead">Naya saal aa raha hai — <strong>khushiyon, sehat aur kamyabi</strong> ke saath.
+      Neeche apna naam likh kar apni wish card banayein aur jise chahein bhej dein.</p>
+
+    <div class="countdown" id="countdown" aria-label="Naye saal tak baqi waqt">
+      <div class="tile"><b id="cdD">–</b><span>Din</span></div>
+      <div class="tile"><b id="cdH">–</b><span>Ghantay</span></div>
+      <div class="tile"><b id="cdM">–</b><span>Minute</span></div>
+      <div class="tile"><b id="cdS">–</b><span>Second</span></div>
+    </div>
+    <p class="count-note" id="countNote">1 January ki raat 12 bajay tak baqi waqt</p>
+
+    <button class="btn" id="burstBtn" type="button">Fireworks Chalao</button>
+    <p class="tap-hint">Ya screen par kahin bhi tap karein — aatishbaazi wahi hogi</p>
+  </header>
+
+  <section id="maker">
+    <h2>Apni Wish Card Banayein</h2>
+    <p class="sub">Naam likhein, rang chunein, aur card tayyar. Phir wish copy karke, card
+      download karke ya naam wala poora link bana kar WhatsApp, Facebook — jahan chahein bhej dein.</p>
+
+    <div class="maker">
+      <div class="panel">
+        <div class="field">
+          <label for="toName">Kisko wish karna hai?</label>
+          <input type="text" id="toName" maxlength="40" placeholder="Masalan: Mere pyare dost" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="fromName">Aapka naam</label>
+          <input type="text" id="fromName" maxlength="40" placeholder="Masalan: Sooraj Kumar" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="msgSelect">Wish chunein</label>
+          <select id="msgSelect"></select>
+        </div>
+        <div class="field">
+          <label for="customMsg">Ya apni wish khud likhein</label>
+          <textarea id="customMsg" maxlength="220" placeholder="Apne alfaaz mein dil ki baat likhein… (khali chhorein to upar wali wish lagegi)"></textarea>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label>Card ka rang</label>
+          <div class="themes" id="themes">
+            <button type="button" class="theme-btn t-gold" data-theme="gold" aria-pressed="true" aria-label="Sunehra neela rang"></button>
+            <button type="button" class="theme-btn t-rose" data-theme="rose" aria-pressed="false" aria-label="Gulabi raat rang"></button>
+            <button type="button" class="theme-btn t-emerald" data-theme="emerald" aria-pressed="false" aria-label="Sabz roshni rang"></button>
+            <button type="button" class="theme-btn t-violet" data-theme="violet" aria-pressed="false" aria-label="Jamni rang"></button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" id="card">
+          <div class="stars" aria-hidden="true"></div>
+          <div class="spark" aria-hidden="true">✦ ✦ ✦</div>
+          <div class="to" id="cardTo">Mere pyare dost ke liye</div>
+          <div class="hny">Happy New Year<br><span class="yr" id="cardYear">2027</span></div>
+          <p class="msg" id="cardMsg"></p>
+          <div class="from" id="cardFrom">— Aapke dost ki taraf se</div>
+          <div class="spark" aria-hidden="true">✦ ✦ ✦</div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="copyBtn" type="button">Wish Copy Karo</button>
+          <button class="btn ghost" id="downloadBtn" type="button">Card Download Karo</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+
+        <div class="linkbox">
+          <p><strong>Naam wala poora link banana hai?</strong> Upar wale share button se is page ka
+            link copy karke neeche paste kar dein — phir ek hi button se naam wala poora link copy
+            ho jayega. Jo bhi wo link kholega, usay apne naam ki wish sab se upar nazar aayegi.</p>
+          <label for="baseLink">Page ka link yahan paste karein</label>
+          <input type="text" id="baseLink" inputmode="url" autocomplete="off" spellcheck="false"
+            placeholder="Masalan: https://example.com/new-year">
+          <code id="fullLink">Link paste karte hi naam wala poora link yahan ban jayega</code>
+          <button class="btn" id="copyFullBtn" type="button">Poora Link Copy Karo</button>
+          <p class="link-status" id="linkStatus" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tayyar Wishes</h2>
+    <p class="sub">Kisi bhi wish par tap karein — wo seedha aapke card par lag jayegi.</p>
+    <div class="wishes" id="wishList"></div>
+  </section>
+
+  <footer>
+    <span class="line" aria-hidden="true">✦ ✦ ✦</span>
+    Nayi subah, nayi umeed — naya saal aap sab ko mubarak ho.
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Year + countdown ---------- */
+  var now = new Date();
+  var celebrating = (now.getMonth() === 0 && now.getDate() <= 7);
+  var year = celebrating ? now.getFullYear() : now.getFullYear() + 1;
+  var target = new Date(year, 0, 1, 0, 0, 0);
+  document.getElementById("heroYear").textContent = year;
+  document.getElementById("cardYear").textContent = year;
+  document.title = "Happy New Year " + year + " — Wish Website";
+
+  var cdD=document.getElementById("cdD"), cdH=document.getElementById("cdH"),
+      cdM=document.getElementById("cdM"), cdS=document.getElementById("cdS"),
+      countNote=document.getElementById("countNote");
+  function pad(n){ return (n<10?"0":"")+n; }
+  function tick(){
+    var diff = target - new Date();
+    if (diff <= 0){
+      cdD.textContent="0"; cdH.textContent="00"; cdM.textContent="00"; cdS.textContent="00";
+      countNote.textContent = "Naya saal aa gaya — Happy New Year " + year + "!";
+      return;
+    }
+    var s = Math.floor(diff/1000);
+    cdD.textContent = Math.floor(s/86400);
+    cdH.textContent = pad(Math.floor(s%86400/3600));
+    cdM.textContent = pad(Math.floor(s%3600/60));
+    cdS.textContent = pad(s%60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---------- Wishes ---------- */
+  var WISHES = [
+    { title:"Khushiyon Wali Wish",
+      text:"Naya saal aapki zindagi mein khushiyan, sehat aur kamyabi lekar aaye. Har din muskurahat se bhara ho!" },
+    { title:"Duaon Wali Wish",
+      text:"Allah kare ye naya saal aapke liye barkat, sukoon aur nayi umeedon ka saal ho. Ameen." },
+    { title:"Hansi Wali Wish",
+      text:"Naya saal mubarak! Is saal tension ko bye-bye aur hansi ko hello keh dein — khushiyan full charge rahen!" },
+    { title:"Chhoti Si Wish",
+      text:"Nayi subah, nayi umeed — naya saal mubarak ho aapko aur aapke ghar walon ko!" }
+  ];
+
+  var toName=document.getElementById("toName"), fromName=document.getElementById("fromName"),
+      msgSelect=document.getElementById("msgSelect"), customMsg=document.getElementById("customMsg"),
+      card=document.getElementById("card"), cardTo=document.getElementById("cardTo"),
+      cardMsg=document.getElementById("cardMsg"), cardFrom=document.getElementById("cardFrom"),
+      status=document.getElementById("status"),
+      baseLink=document.getElementById("baseLink"), fullLink=document.getElementById("fullLink"),
+      linkStatus=document.getElementById("linkStatus"),
+      theme = "gold";
+
+  WISHES.forEach(function(w,i){
+    var o=document.createElement("option"); o.value=i; o.textContent=w.title;
+    msgSelect.appendChild(o);
+  });
+
+  var wishList=document.getElementById("wishList");
+  WISHES.forEach(function(w,i){
+    var b=document.createElement("button");
+    b.type="button"; b.className="wish"; b.setAttribute("aria-pressed", i===0 ? "true":"false");
+    var t=document.createElement("b"); t.textContent=w.title;
+    var s=document.createElement("span"); s.textContent=w.text;
+    b.appendChild(t); b.appendChild(s);
+    b.addEventListener("click", function(){
+      msgSelect.value=i; customMsg.value=""; update();
+      document.getElementById("maker").scrollIntoView({behavior: reduced?"auto":"smooth"});
+    });
+    wishList.appendChild(b);
+  });
+
+  function currentMsg(){
+    var c = customMsg.value.trim();
+    return c || WISHES[Number(msgSelect.value)].text;
+  }
+  function linkSuffix(){
+    var to = toName.value.trim(), from = fromName.value.trim();
+    return "?to=" + encodeURIComponent(to || "Mere pyare dost").replace(/%20/g,"+")
+      + "&from=" + encodeURIComponent(from || "Aapke dost").replace(/%20/g,"+");
+  }
+  /* Full link = the page link the user pastes + the name suffix.
+     Returns "" when nothing is pasted yet, null when it is not a usable link. */
+  function fullLinkText(){
+    var base = baseLink.value.trim();
+    if (!base) return "";
+    if (!/^https?:\/\//i.test(base)) base = "https://" + base;
+    try{
+      var u = new URL(base);
+      if (!u.hostname || (u.hostname.indexOf(".") === -1 && u.hostname !== "localhost")) return null;
+      return u.origin + u.pathname + linkSuffix();
+    }catch(e){ return null; }
+  }
+  function update(){
+    var to = toName.value.trim(), from = fromName.value.trim();
+    cardTo.textContent = to ? (to + " ke liye") : "Mere pyare dost ke liye";
+    cardMsg.textContent = currentMsg();
+    cardFrom.textContent = "— " + (from || "Aapke dost") + " ki taraf se";
+    card.className = "card" + (theme==="gold" ? "" : " " + theme);
+    var full = fullLinkText();
+    fullLink.textContent = full ||
+      (baseLink.value.trim()
+        ? "Ye link sahi nahi lag raha — poora link paste karein"
+        : "Link paste karte hi naam wala poora link yahan ban jayega");
+    var btns = wishList.children;
+    for (var i=0;i<btns.length;i++){
+      btns[i].setAttribute("aria-pressed",
+        (!customMsg.value.trim() && Number(msgSelect.value)===i) ? "true":"false");
+    }
+  }
+  [toName,fromName,customMsg,baseLink].forEach(function(el){ el.addEventListener("input", update); });
+  msgSelect.addEventListener("change", update);
+
+  document.getElementById("themes").addEventListener("click", function(e){
+    var btn = e.target.closest(".theme-btn"); if(!btn) return;
+    theme = btn.getAttribute("data-theme");
+    var all = this.querySelectorAll(".theme-btn");
+    for (var i=0;i<all.length;i++) all[i].setAttribute("aria-pressed", all[i]===btn ? "true":"false");
+    update();
+  });
+
+  /* ---------- Personal greeting from link (?to=&from=) ---------- */
+  try{
+    var q = new URLSearchParams(window.location.search);
+    var qTo = (q.get("to")||"").slice(0,40), qFrom = (q.get("from")||"").slice(0,40);
+    if (qTo || qFrom){
+      var g = document.getElementById("greetingFor");
+      g.textContent = "";
+      if (qTo){
+        var st=document.createElement("strong"); st.textContent=qTo;
+        g.appendChild(st);
+        g.appendChild(document.createTextNode(", ye wish aap ke liye hai"));
+      } else {
+        g.appendChild(document.createTextNode("Ye wish aap ke liye hai"));
+      }
+      if (qFrom) g.appendChild(document.createTextNode(" — " + qFrom + " ki taraf se"));
+      g.classList.add("show");
+      if (qTo) toName.value = qTo;
+      if (qFrom) fromName.value = qFrom;
+    }
+  }catch(e){}
+  update();
+
+  /* ---------- Copy helpers ---------- */
+  function copyText(text, doneMsg, target){
+    var out = target || status;
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); out.textContent=doneMsg; }
+      catch(e){ out.textContent="Copy nahi ho saka — link select karke khud copy kar lein."; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ out.textContent=doneMsg; }, fallback);
+    } else fallback();
+  }
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var to=toName.value.trim(), from=fromName.value.trim();
+    var text = (to ? to + ",\n" : "") +
+      "Happy New Year " + year + "!\n" + currentMsg() +
+      "\n— " + (from || "Aapke dost") + " ki taraf se";
+    copyText(text, "Wish copy ho gayi — ab jahan chahein paste karke bhej dein.");
+  });
+  document.getElementById("copyFullBtn").addEventListener("click", function(){
+    var full = fullLinkText();
+    if (full === ""){
+      linkStatus.textContent = "Pehle upar wale share button se page ka link copy karke yahan paste karein.";
+      baseLink.focus();
+      return;
+    }
+    if (!full){
+      linkStatus.textContent = "Ye link sahi nahi lag raha — poora link paste karein, masalan https://example.com/new-year";
+      baseLink.focus();
+      return;
+    }
+    copyText(full, "Poora link copy ho gaya — ab jahan chahein bhej dein.", linkStatus);
+  });
+  baseLink.addEventListener("keydown", function(e){
+    if (e.key === "Enter"){ e.preventDefault(); document.getElementById("copyFullBtn").click(); }
+  });
+
+  /* ---------- Download card as PNG ---------- */
+  var THEME_COLORS = {
+    gold:["#16296b","#081233"], rose:["#8a2352","#2b0a24"],
+    emerald:["#0b5c46","#03231b"], violet:["#4b2a8f","#170b38"]
+  };
+  function wrap(ctx, text, maxWidth){
+    var words=text.split(/\s+/), lines=[], line="";
+    words.forEach(function(w){
+      var test = line ? line+" "+w : w;
+      if (ctx.measureText(test).width > maxWidth && line){ lines.push(line); line=w; }
+      else line=test;
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+  document.getElementById("downloadBtn").addEventListener("click", function(){
+    status.textContent = "Card ban raha hai…";
+    var draw = function(){
+      var W=1080, H=1350, c=document.createElement("canvas");
+      c.width=W; c.height=H;
+      var x=c.getContext("2d");
+      var cols=THEME_COLORS[theme];
+      var grad=x.createLinearGradient(0,0,W,H);
+      grad.addColorStop(0,cols[0]); grad.addColorStop(1,cols[1]);
+      x.fillStyle=grad; x.fillRect(0,0,W,H);
+      // stars (fixed pattern)
+      var seed=141;
+      function rnd(){ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; }
+      for (var i=0;i<140;i++){
+        x.fillStyle = rnd()>0.4 ? "rgba(255,255,255,.85)" : "rgba(245,208,120,.9)";
+        x.beginPath(); x.arc(rnd()*W, rnd()*H, 1+rnd()*2.4, 0, 6.283); x.fill();
+      }
+      // moon
+      var mg=x.createRadialGradient(W/2-14,178,10,W/2,196,64);
+      mg.addColorStop(0,"#fff6d8"); mg.addColorStop(.6,"#f0d488"); mg.addColorStop(1,"#d9a441");
+      x.fillStyle=mg; x.beginPath(); x.arc(W/2,196,58,0,6.283); x.fill();
+      // gold frame
+      x.strokeStyle="rgba(233,188,90,.8)"; x.lineWidth=3;
+      x.strokeRect(36,36,W-72,H-72);
+      x.textAlign="center";
+      x.fillStyle="#f5d078"; x.font="500 40px Jost, sans-serif";
+      x.fillText(cardTo.textContent, W/2, 356);
+      x.fillStyle="#fdf6e0"; x.font="900 96px Cinzel, serif";
+      x.fillText("Happy New Year", W/2, 478);
+      x.fillStyle="#f5d078"; x.font="900 150px Cinzel, serif";
+      x.fillText(String(year), W/2, 640);
+      x.fillStyle="#fdf6e0"; x.font="400 44px Jost, sans-serif";
+      var lines=wrap(x, currentMsg(), W-240), y=756;
+      lines.forEach(function(l){ x.fillText(l, W/2, y); y+=64; });
+      x.fillStyle="#f5d078"; x.font="italic 500 42px Jost, sans-serif";
+      x.fillText(cardFrom.textContent, W/2, Math.min(y+70, H-150));
+      x.font="40px Jost, sans-serif";
+      x.fillText("✦  ✦  ✦", W/2, H-84);
+      c.toBlob(function(blob){
+        if(!blob){ status.textContent="Card nahi ban saka — dobara try karein."; return; }
+        var a=document.createElement("a");
+        a.href=URL.createObjectURL(blob);
+        a.download="happy-new-year-" + year + "-wish.png";
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+        status.textContent="Card download ho gaya — ab bhej dein jise chahein.";
+      }, "image/png");
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw); else draw();
+  });
+
+  /* ---------- Fireworks ---------- */
+  var canvas=document.getElementById("sky"), ctx=canvas.getContext("2d");
+  var W,H, particles=[], rockets=[], stars=[];
+  function resize(){
+    W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight;
+    stars=[];
+    for (var i=0;i<Math.min(160, W/6);i++)
+      stars.push({x:Math.random()*W, y:Math.random()*H*0.75, r:Math.random()*1.4+0.4, p:Math.random()*6.28});
+  }
+  resize(); window.addEventListener("resize", resize);
+  var COLORS=["#f5d078","#ff8fa3","#8fd0ff","#a7f3c9","#d3b3ff","#ffffff"];
+  function burst(x,y){
+    var color=COLORS[Math.floor(Math.random()*COLORS.length)];
+    for (var i=0;i<70;i++){
+      var a=Math.random()*6.283, sp=1.2+Math.random()*4.6;
+      particles.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,
+        decay:0.008+Math.random()*0.012,color:Math.random()>0.3?color:"#ffffff",r:1.4+Math.random()*1.8});
+    }
+  }
+  function launch(x){
+    rockets.push({x:(x==null? W*(0.15+Math.random()*0.7):x), y:H+6,
+      vy:-(H*0.011+Math.random()*3), targetY:H*(0.14+Math.random()*0.3)});
+  }
+  var last=0;
+  function frame(t){
+    ctx.clearRect(0,0,W,H);
+    var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    ctx.fillStyle = dark ? "rgba(255,255,255,.75)" : "rgba(19,36,77,.35)";
+    stars.forEach(function(s){
+      ctx.globalAlpha = 0.45+0.55*Math.abs(Math.sin(t/900+s.p));
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,6.283); ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    rockets=rockets.filter(function(r){
+      r.y+=r.vy;
+      ctx.fillStyle="#f5d078";
+      ctx.beginPath(); ctx.arc(r.x,r.y,2.6,0,6.283); ctx.fill();
+      if (r.y<=r.targetY){ burst(r.x,r.y); return false; }
+      return true;
+    });
+    particles=particles.filter(function(p){
+      p.x+=p.vx; p.y+=p.vy; p.vy+=0.045; p.vx*=0.99; p.life-=p.decay;
+      if (p.life<=0) return false;
+      ctx.globalAlpha=Math.max(p.life,0); ctx.fillStyle=p.color;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283); ctx.fill();
+      return true;
+    });
+    ctx.globalAlpha=1;
+    if (!reduced && t-last>1500 && Math.random()>0.35){ launch(); last=t; }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  if (!reduced){ setTimeout(function(){ launch(W*0.3); launch(W*0.7); }, 500); }
+
+  document.getElementById("burstBtn").addEventListener("click", function(e){
+    e.stopPropagation();
+    for (var i=0;i<5;i++) setTimeout(function(){ launch(); }, i*220);
+  });
+  document.getElementById("hero").addEventListener("click", function(e){
+    if (e.target.closest("button")) return;
+    burst(e.clientX, e.clientY);
+  });
+})();
+</script>
+</body>
+</html>
